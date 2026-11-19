@@ -274,6 +274,31 @@ class UIApplication:
     # note: calling self.hal.sleep() to give the PyGame-HAL
     #       a chance to check for quit
     self.hal.sleep(0.01)
+
+    # query event ...
+    ev = self.hal.get_key_event()
+    if not ev:
+      return False
+    index = ev[0]
+    self.log(LOG_SRC, f"button (index): {index}")
+
+    # ... and delegate to method
+    if self.process_event(index):
+      return True
+
+    # otherwise, try to delegate to HAL
+    if hasattr(self.hal, "process_event"):
+      return self.hal.process_event(self, index)
+    else:
+      return False
+
+  # --- process single event   -----------------------------------------------
+
+  def process_event(self, index):
+    """ process butten event with given button index.
+    Return True if processed.
+    Override in subclass and implement event-processing.
+    """
     return False
 
   # --- process events for the configured interval   -------------------------
