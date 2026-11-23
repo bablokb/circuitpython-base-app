@@ -152,8 +152,9 @@ class ExtBase:
       # no suitable time-point today. Try next day
       sod += 86400      # advance start of day
 
-    # we should not be here
-    raise Exception("no alarm from time-table")
+    # we should not be here, unless the table is empty
+    self.log(LOG_SRC, "warning: the time-table is empty")
+    return None
 
   # --- check state of external RTC   ---------------------------------------
 
