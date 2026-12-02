@@ -64,9 +64,13 @@ class HALInkyFrame57(HalBase):
     """ turn off power by pulling enable pin low. This is a noop when running
     on usb-power.
     """
-    #self._wait_for_display()
     if wakeup and self._rtc_ext:
       self._rtc_ext.set_alarm(wakeup)
+    # The display does not have a busy-pin that core CP could wait for.
+    # So check here before powering off.
+    self.log(LOG_SRC, "shutdown(): waiting while display is busy")
+    self._wait_for_display()
+    self.log(LOG_SRC, "shutdown(): powering off")
     board.POWER_OFF()
 
   # --- helper method: don't turn power off while busy   ---------------------
