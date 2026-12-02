@@ -28,6 +28,8 @@ def get_hal(log=None):
     hal_module = builtins.__import__(hal_file,None,None,["impl"],0)
     if log:
       log(LOG_SRC, "using board-specific implementation")
+  except SyntaxError:
+    raise
   except Exception as ex:
     if log:
       log(LOG_SRC, f"info: no board specific HAL (ex: {ex})")
