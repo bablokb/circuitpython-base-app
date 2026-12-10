@@ -97,10 +97,6 @@ class HalPygame(HalBase):
     """ return battery level """
     return 3.6
 
-  def led(self,value,color=None):
-    """ set status LED (not-supported)"""
-    pass
-
   def get_wifi(self):
     """ return wifi-interface """
     return WifiImpl()
