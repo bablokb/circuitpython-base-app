@@ -37,12 +37,12 @@ class HalBadger2350(HalBase):
       self.button_names = ["A", "B", "C", "up", "down", "home"]
     if not getattr(self,"WAKE_PINS",None):
       # format is ([pin, ...], value, edge, pull)
-      # TODO: the home-button needs an additional PR for the Badger2350
+      # Note: the HOME-button does not wake the board
       self.WAKE_PINS = ([board.SW_A, board.SW_B, board.SW_C,
-                         board.SW_UP, board.SW_DOWN, board.SW_HOME],
+                         board.SW_UP, board.SW_DOWN,],
                         False, True, True)
     if not getattr(self,"w_button_names",None):
-      self.w_button_names = ["A", "B", "C", "up", "down", "home"]
+      self.w_button_names = ["A", "B", "C", "up", "down",]
 
   # --- battery level   ------------------------------------------------------
 
